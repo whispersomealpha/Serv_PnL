@@ -312,7 +312,7 @@ const HTML = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IXS Tracker</title>
+<title>SERV Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -442,7 +442,7 @@ td.mono{font-family:var(--mono)}
   <header>
     <div class="logo"><div class="logo-dot"></div>SERV TRACKER</div>
     <div class="header-right">
-      <div class="price-badge">IXS <span id="hdr-px">—</span></div>
+      <div class="price-badge">SERV <span id="hdr-px">—</span></div>
       <div class="status-pill" id="pill">—</div>
       <div style="font-family:var(--mono);font-size:10px;color:var(--text2)" id="hdr-updated"></div>
       <button class="btn" onclick="triggerRefresh()">↺ Refresh</button>
@@ -478,13 +478,13 @@ td.mono{font-family:var(--mono)}
       </select>
       <select id="srt" onchange="loadHolders()">
         <optgroup label="── PnL ──">
-          <option value="balance">IXS Balance</option>
+          <option value="balance">SERV Balance</option>
           <option value="totalPnL">Total PnL</option>
           <option value="realizedPnL">Realized PnL</option>
           <option value="unrealizedPnL">Unrealized PnL</option>
         </optgroup>
         <optgroup label="── Position ──">
-          <option value="balance">IXS Balance</option>
+          <option value="balance">SERV Balance</option>
           <option value="currentValueUSD">Value USD</option>
           <option value="avgCost">Avg Cost Basis</option>
           <option value="sharePercent">Supply %</option>
@@ -728,7 +728,7 @@ async function openWallet(address){
     const w=await api(\`/api/wallet/\${address}\`);
     $('modal-body').innerHTML=\`
       <div class="modal-stats">
-        <div class="mstat"><div class="mstat-label">Balance</div><div class="mstat-value">\${fN(w.balance)} IXS</div></div>
+        <div class="mstat"><div class="mstat-label">Balance</div><div class="mstat-value">\${fN(w.balance)} SERV</div></div>
         <div class="mstat"><div class="mstat-label">Value USD</div><div class="mstat-value">\${fU(w.currentValueUSD)}</div></div>
         <div class="mstat"><div class="mstat-label">Avg Cost</div><div class="mstat-value">\${w.avgCost?'$'+w.avgCost.toFixed(4):'—'}</div></div>
         <div class="mstat"><div class="mstat-label">Holding</div><div class="mstat-value">\${fD(w.holdingSecs)}</div></div>
@@ -738,8 +738,8 @@ async function openWallet(address){
         <div class="mstat"><div class="mstat-label">Total Txs</div><div class="mstat-value">\${w.txCount}</div></div>
         <div class="mstat"><div class="mstat-label">First Buy</div><div class="mstat-value" style="font-size:13px">\${fT(w.firstBuyTs)}</div></div>
         <div class="mstat"><div class="mstat-label">Last Active</div><div class="mstat-value" style="font-size:13px">\${fT(w.lastActivityTs)}</div></div>
-        <div class="mstat"><div class="mstat-label">Total Bought</div><div class="mstat-value" style="font-size:13px">\${fN(w.qtyBought)} IXS</div></div>
-        <div class="mstat"><div class="mstat-label">Total Sold</div><div class="mstat-value" style="font-size:13px">\${fN(w.qtySold)} IXS</div></div>
+        <div class="mstat"><div class="mstat-label">Total Bought</div><div class="mstat-value" style="font-size:13px">\${fN(w.qtyBought)} SERV</div></div>
+        <div class="mstat"><div class="mstat-label">Total Sold</div><div class="mstat-value" style="font-size:13px">\${fN(w.qtySold)} SERV</div></div>
       </div>
       \${(w.trades||[]).length?\`
       <div>
@@ -747,7 +747,7 @@ async function openWallet(address){
         \${[...(w.trades||[])].reverse().map(t=>\`
           <div class="trade-row">
             <span class="trade-type \${t.type}">\${t.type}</span>
-            <span style="flex:1;color:var(--text)">\${fN(t.qty)} IXS</span>
+            <span style="flex:1;color:var(--text)">\${fN(t.qty)} SERV</span>
             <span>\${t.priceUSD?'@$'+t.priceUSD.toFixed(4):'—'}</span>
             <span style="color:\${t.type==='BUY'?'var(--pos)':'var(--neg)'}">\${t.valueUSD?fU(t.valueUSD):'—'}</span>
             <span style="margin-left:auto">\${fT(t.ts)}</span>
